@@ -1,3 +1,5 @@
+from typing import Any
+
 from meeshbot.integrations.groupme.client import GroupMeClient
 from meeshbot.integrations.groupme.queries import is_public_group
 from meeshbot.integrations.groupme.types import GroupMeWebhookPayload
@@ -56,11 +58,11 @@ async def remindme(webhook: GroupMeWebhookPayload) -> None:
 async def reminders(webhook: GroupMeWebhookPayload) -> None:
     public = is_public_group(webhook.group_id)
 
-    filters: dict[str, str | bool] = {"sent": False}
+    filters: dict[str, Any] = {"sent": False}
     if public:
         filters["group_id"] = webhook.group_id
 
-    pending = await Reminder.objects.filter(**filters).order_by("eta").join("sender").all()  # type:ignore[arg-type]
+    pending = await Reminder.objects.filter(**filters).order_by("eta").join("sender").all()
 
     client = GroupMeClient()
 

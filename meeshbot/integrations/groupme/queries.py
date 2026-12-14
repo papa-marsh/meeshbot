@@ -1,7 +1,7 @@
 """Database utilities for GroupMe integration."""
 
 from datetime import UTC, datetime, timedelta
-from typing import Any, TypedDict
+from typing import Any, TypedDict, cast
 
 from oxyde.queries.aggregates import Count
 
@@ -142,17 +142,18 @@ async def get_message_counts(group_id: str | None = None) -> list[MessageCount]:
     If group_id is provided, counts are scoped to that group.
     Messages with no sender (sender_id is NULL) are excluded.
     """
-    filters: dict[str, str | bool] = {"sender_id__isnull": False}
+    filters: dict[str, Any] = {"sender_id__isnull": False}
     if group_id is not None:
         filters["group_id"] = group_id
 
-    rows: list[_MessageCountRow] = (
-        await GroupMeMessage.objects.filter(**filters)  # type:ignore[assignment,arg-type]
+    rows = cast(
+        list[_MessageCountRow],
+        await GroupMeMessage.objects.filter(**filters)
         .values("sender_id")
         .annotate(count=Count("id"))
         .group_by("sender_id")
-        .order_by("-count")  # type:ignore[arg-type]
-        .all()
+        .order_by("-count")  # ty: ignore[invalid-argument-type]
+        .all(),
     )
 
     if not rows:

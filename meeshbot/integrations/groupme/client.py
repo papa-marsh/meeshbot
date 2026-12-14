@@ -19,7 +19,7 @@ class GroupMeClient:
         self,
         path: str,
         params: dict[str, Any] | None = None,
-    ) -> tuple[list | dict, int]:
+    ) -> tuple[list[Any] | dict[str, Any], int]:
         """Send a GET request. Returns (<data>, <status>)"""
         url = f"{BASE_URL}{path}"
         request_params = {"token": self.api_token, **(params or {})}
@@ -48,7 +48,7 @@ class GroupMeClient:
 
         return data, response.status_code
 
-    async def _post(self, path: str, json: dict[str, Any] | None = None) -> dict | None:
+    async def _post(self, path: str, json: dict[str, Any] | None = None) -> dict[str, Any] | None:
         url = f"{BASE_URL}{path}"
         request_params = {"token": self.api_token}
 

@@ -2,10 +2,10 @@ from oxyde import Field, Model
 
 
 class GroupMeUser(Model):
-    id: str = Field(db_pk=True)  # type:ignore[assignment]
+    id: str = Field(db_pk=True)
     name: str
-    image_url: str | None = Field(default=None)  # type:ignore[assignment]
-    muted: bool = Field(default=False)  # type:ignore[assignment]
+    image_url: str | None = Field(default=None)
+    muted: bool = Field(default=False)
 
     class Meta:
         is_table = True

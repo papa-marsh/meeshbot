@@ -1,7 +1,7 @@
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
-from apscheduler.schedulers.asyncio import AsyncIOScheduler  # type: ignore[import-untyped]
+from apscheduler.schedulers.asyncio import AsyncIOScheduler
 
 from meeshbot.config import TIMEZONE
 from meeshbot.scheduled.message_sync import sync_recent_messages
@@ -16,7 +16,7 @@ async def scheduler_heartbeat() -> None:
 
 
 @asynccontextmanager
-async def scheduler_lifespan() -> AsyncIterator[None]:
+async def scheduler_lifespan() -> AsyncGenerator[None]:
     scheduler = AsyncIOScheduler(timezone=TIMEZONE)
 
     scheduler.add_job(

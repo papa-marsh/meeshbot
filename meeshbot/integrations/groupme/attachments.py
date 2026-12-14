@@ -8,7 +8,7 @@ STRUCTURAL_ATTACHMENT_TYPES = {"mentions", "reply"}
 
 
 def serialize_attachments(attachments: Sequence[MessageAttachment]) -> list[dict[str, object]]:
-    serialized = []
+    serialized: list[dict[str, object]] = []
     for attachment in attachments:
         data = attachment.model_dump(mode="json")
         if attachment.type == "image":

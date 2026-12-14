@@ -141,14 +141,16 @@ just pull-deploy            # git pull + just deploy (used on mac mini)
 ```bash
 uv run ruff check meeshbot     # lint
 uv run ruff format meeshbot    # format
-uv run mypy meeshbot           # type check
+uv run ty check                # type check
 ```
 
 AI tests run with `uv run pytest tests`. They use `asyncio.run` and real SDKs backed by mocked HTTP transports, with no API credentials, database, or GroupMe calls required. Run `uv run ruff check meeshbot tests` to lint both application and test code.
 
-Ruff and mypy both exclude `meeshbot/migrations/`. Ruff also excludes model `.pyi` stubs; mypy ignores errors in `meeshbot.models.*` via a pyproject override because the auto-generated stubs don't type-check cleanly (model usage is still checked at call sites). Strict mypy — all functions must be fully typed.
+The type checker is ty, with its strict rule set in `[tool.ty.rules]`; warnings fail the check. It covers `meeshbot/` only, not `tests/`. Ruff and ty both exclude `meeshbot/migrations/`. Ruff also excludes model `.pyi` stubs, and ty excludes `meeshbot/models/` because the auto-generated stubs don't type-check cleanly (model usage is still checked at call sites). All functions must be fully typed, enforced by ruff `ANN`.
 
-Custom logic must not live on model classes — the generated `.pyi` stubs shadow the module for mypy, so any methods added to a model are invisible to the type checker. Put model-adjacent logic in a separate module (e.g. `utils/flags.py` for `Flag`).
+Suppress a finding with `# ty: ignore[rule-name]`; ty does not honor mypy-style `# type: ignore[code]` comments. Aggregate queries (`.values()`, `.annotate()`) return rows the generated stubs don't describe, so they `cast` the result (see `get_message_counts` in `integrations/groupme/queries.py`).
+
+Custom logic must not live on model classes — the generated `.pyi` stubs shadow the module for the type checker, so any methods added to a model are invisible to the type checker. Put model-adjacent logic in a separate module (e.g. `utils/flags.py` for `Flag`).
 
 ### Oxyde ORM
 
