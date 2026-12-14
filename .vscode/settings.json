@@ -7,11 +7,6 @@
     },
     "editor.formatOnSave": true,
     "files.insertFinalNewline": true,
-    "mypy.configFile": "pyproject.toml",
-    "mypy.runUsingActiveInterpreter": true,
-    "mypy.targets": [
-        "meeshbot"
-    ],
     "python.defaultInterpreterPath": ".venv/bin/python",
     "python.testing.pytestArgs": [
         "."
