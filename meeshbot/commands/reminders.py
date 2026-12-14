@@ -1,4 +1,4 @@
-from typing import Any
+from typing import TypedDict
 
 from meeshbot.integrations.groupme.client import GroupMeClient
 from meeshbot.integrations.groupme.queries import is_public_group
@@ -7,6 +7,11 @@ from meeshbot.models import GroupMeUser, Reminder
 from meeshbot.models.group import GroupMeGroup
 from meeshbot.utils.dates import verbose_datetime
 from meeshbot.utils.reminders import PastTimeError, UnresolvableTimeError, create_reminder
+
+
+class _ReminderFilters(TypedDict, total=False):
+    sent: bool
+    group_id: str
 
 
 async def remindme(webhook: GroupMeWebhookPayload) -> None:
@@ -58,7 +63,7 @@ async def remindme(webhook: GroupMeWebhookPayload) -> None:
 async def reminders(webhook: GroupMeWebhookPayload) -> None:
     public = is_public_group(webhook.group_id)
 
-    filters: dict[str, Any] = {"sent": False}
+    filters: _ReminderFilters = {"sent": False}
     if public:
         filters["group_id"] = webhook.group_id
 

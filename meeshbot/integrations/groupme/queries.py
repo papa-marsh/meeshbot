@@ -126,6 +126,11 @@ async def get_message_history(
     return await message_qs.all()
 
 
+class _MessageCountFilters(TypedDict, total=False):
+    sender_id__isnull: bool
+    group_id: str
+
+
 class _MessageCountRow(TypedDict):
     sender_id: str
     count: int
@@ -142,7 +147,7 @@ async def get_message_counts(group_id: str | None = None) -> list[MessageCount]:
     If group_id is provided, counts are scoped to that group.
     Messages with no sender (sender_id is NULL) are excluded.
     """
-    filters: dict[str, Any] = {"sender_id__isnull": False}
+    filters: _MessageCountFilters = {"sender_id__isnull": False}
     if group_id is not None:
         filters["group_id"] = group_id
 
